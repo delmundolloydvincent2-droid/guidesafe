@@ -1,0 +1,94 @@
+// Basic UI helpers
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showTab(id){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Register (store user object)
+function register(){
+  const username = document.getElementById('regUser').value.trim();
+  const password = document.getElementById('regPass').value.trim();
+  const name = document.getElementById('regName').value.trim();
+  const grade = document.getElementById('regGrade').value.trim();
+  const section = document.getElementById('regSection').value.trim();
+  const school = document.getElementById('regSchool').value.trim();
+  const address = document.getElementById('regAddress').value.trim();
+
+  if(!username||!password||!name){ document.getElementById('regMessage').innerText = "Fill required fields!"; return; }
+  if(localStorage.getItem(username)){ document.getElementById('regMessage').innerText = "Username exists!"; return; }
+
+  const user = { username, password, name, grade, section, school, address, level:0 };
+  localStorage.setItem(username, JSON.stringify(user));
+  document.getElementById('regMessage').innerText = "Account created! Please login.";
+  // auto switch to sign in
+  showScreen('signInScreen');
+  document.getElementById('loginUser').value = username;
+}
+
+let currentUser = null;
+
+// Login
+function login(){
+  const username = document.getElementById('loginUser').value.trim();
+  const password = document.getElementById('loginPass').value.trim();
+  const raw = localStorage.getItem(username);
+  if(!raw){ document.getElementById('loginMessage').innerText = "Invalid credentials!"; return; }
+  const user = JSON.parse(raw);
+  if(user.password !== password){ document.getElementById('loginMessage').innerText = "Invalid credentials!"; return; }
+  currentUser = username;
+  document.getElementById('displayName').innerText = user.name;
+  populateAccount(user);
+  showScreen('homeScreen');
+  showTab('dashboard');
+}
+
+// populate account info
+function populateAccount(user){
+  const ul = document.getElementById('userInfo');
+  ul.innerHTML = `
+    <li><b>Name:</b> ${user.name}</li>
+    <li><b>Grade:</b> ${user.grade}</li>
+    <li><b>Section:</b> ${user.section}</li>
+    <li><b>School:</b> ${user.school}</li>
+    <li><b>Address:</b> ${user.address}</li>
+    <li><b>Username:</b> ${user.username}</li>
+  `;
+}
+
+function startGame(){
+  // hide dashboard, show iframe
+  document.getElementById('homeScreen').style.display = 'none';
+  const frame = document.getElementById('gameFrame');
+  frame.style.display = 'block';
+  // optional: set size
+  frame.style.width = '100%';
+  frame.style.height = '85vh';
+}
+
+function submitReport(){
+  alert('✅ Report submitted. Thank you!');
+  document.getElementById('reportText').value = '';
+}
+
+function toggleChangePass(){
+  const box = document.getElementById('changePassBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+}
+
+function updatePassword(){
+  const newPass = document.getElementById('newPass').value.trim();
+  if(!newPass){ alert('Enter new password'); return; }
+  const raw = localStorage.getItem(currentUser);
+  if(!raw){ alert('User not found'); return; }
+  const user = JSON.parse(raw);
+  user.password = newPass;
+  localStorage.setItem(currentUser, JSON.stringify(user));
+  alert('✅ Password updated');
+  document.getElementById('newPass').value = '';
+  toggleChangePass();
+}

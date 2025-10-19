@@ -1,0 +1,9 @@
+body { margin:0; font-family:Arial, sans-serif; background: url('https://i.postimg.cc/y8ZspV04/download-15.jpg') no-repeat center center fixed; background-size:cover; color:#222; text-align:center; }
+.screen { display:none; max-width:700px; margin:60px auto; padding:20px; background:rgba(255,255,255,0.92); border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.3); }
+.active { display:block; }
+input, textarea { width:80%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #ccc; }
+button { padding:10px 20px; border:none; border-radius:8px; background:#4CAF50; color:#fff; cursor:pointer; margin:6px; }
+nav { margin:10px 0; }
+.tab { display:none; padding:20px; margin:20px auto; max-width:700px; border-radius:10px; }
+.tab.active { display:block; }
+iframe { border:none; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.2); }

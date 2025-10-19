@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>4 Pics 1 Word - Drug Awareness</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: url('https://i.postimg.cc/y8ZspV04/download-15.jpg') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .screen { display:none; max-width:700px; margin:auto; padding:30px; background:rgba(255,255,255,0.92); border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.4); }
+    .active{display:block;}
+    .images { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:20px 0; }
+    .images img{ width:100%; height:150px; border-radius:10px; object-fit:contain; box-shadow:0 2px 5px rgba(0,0,0,0.2); background:#fff; padding:10px;}
+    .clue{ font-size:2em; margin:15px 0; letter-spacing:5px; font-weight:bold; }
+    input{ padding:10px; font-size:1em; width:220px; text-align:center; text-transform:uppercase;}
+    button{ padding:10px 20px; border-radius:8px; border:none; background:#4CAF50; color:white; cursor:pointer;}
+  </style>
+</head>
+<body>
+  <audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-interface-click-1126.mp3"></audio>
+  <audio id="correctSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+  <audio id="wrongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+  <audio id="winSound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+
+  <div class="screen active" id="startScreen">
+    <h1>🚀 START</h1>
+    <p>Press the button to begin your interactive journey.</p>
+    <button onclick="playClick(); goToScreen('introScreen')">Start ▶️</button>
+  </div>
+
+  <div class="screen" id="introScreen">
+    <h1>Welcome to G.E.N.S.A.F.E.</h1>
+    <p><b>Guiding Every Neighboring Students Safely Away from Forbidden Experiments</b></p>
+    <button onclick="playClick(); goToScreen('directionsScreen')">Next ▶️</button>
+  </div>
+
+  <div class="screen" id="directionsScreen">
+    <h1>📘 DIRECTIONS</h1>
+    <p>Use CAPITAL LETTERS and press ENTER to submit your answer.</p>
+    <button onclick="playClick(); goToScreen('gameScreen'); loadLevel()">Start the Game 🎮</button>
+  </div>
+
+  <div class="screen" id="gameScreen">
+    <h1>4 Pics 1 Word - Drug Awareness</h1>
+    <div id="level"></div>
+    <div class="images" id="images"></div>
+    <div class="clue" id="clue"></div>
+    <input type="text" id="answer" placeholder="Type answer">
+    <br>
+    <button id="nextBtn" onclick="playClick(); nextLevel()">Next ➡️</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function playClick(){document.getElementById("clickSound").play();}
+    function playCorrect(){document.getElementById("correctSound").play();}
+    function playWrong(){document.getElementById("wrongSound").play();}
+    function playWin(){document.getElementById("winSound").play();}
+    function goToScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active');}
+
+    const levels = [
+      {clue:"D_N_", answer:"DONT", images:[
+        "https://i.postimg.cc/Zq8MYFfJ/download-3.jpg",
+        "https://i.postimg.cc/zf7FPdtV/images-1.jpg",
+        "https://i.postimg.cc/0yqG5ghM/download-2.jpg",
+        "https://i.postimg.cc/j27PZ43M/download-1.png"
+      ]},
+      {clue:"C _ I M _", answer:"CRIME", images:[
+        "https://i.postimg.cc/WbcksrfK/download-4.png",
+        "https://i.postimg.cc/CMGKH2m6/download-4.jpg",
+        "https://i.postimg.cc/dtQJRV7J/download-3.png",
+        "https://i.postimg.cc/nV0yJYzm/download-2.png"
+      ]},
+      {clue:"HE _ _ T _", answer:"HEALTH", images:[
+        "https://cdn-icons-png.flaticon.com/512/833/833472.png",
+        "https://i.postimg.cc/HkGBDVQy/received-1150919437011303.jpg",
+        "https://i.postimg.cc/v8cJGx62/received-796265076442906.png",
+        "https://i.postimg.cc/g2q5gv11/received-2417579988636942.png"
+      ]},
+      {clue:"E _ _ CA T _ _ N", answer:"EDUCATION", images:[
+        "https://i.postimg.cc/4NyrN77K/received-801441828940705.png",
+        "https://i.postimg.cc/597RG47Y/received-1221128303106922.png",
+        "https://i.postimg.cc/XJ2QTL80/received-1859177324701047.jpg",
+        "https://i.postimg.cc/HkGBDVQy/received-1150919437011303.jpg"
+      ]},
+      {clue:"_ A _ E", answer:"SAFE", images:[
+        "https://cdn-icons-png.flaticon.com/512/3068/3068364.png",
+        "https://i.postimg.cc/rm6rzrwf/download-6.jpg",
+        "https://i.postimg.cc/B6WKtKnp/download-7.jpg",
+        "https://cdn-icons-png.flaticon.com/512/616/616408.png"
+      ]}
+    ];
+
+    let currentLevel = 0;
+
+    function loadLevel(){
+      if(currentLevel >= levels.length){
+        playWin();
+        document.querySelector("#gameScreen").innerHTML = `
+          <h1>🎉 Yehey! Congratulations! 🎉</h1>
+          <p>You completed all levels of the Drug Awareness Game.</p>
+          <h2>🚫 Stay Drug-Free! Stay Safe! 🚫</h2>
+        `;
+        return;
+      }
+      document.getElementById("level").innerHTML = `<h2>Level ${currentLevel+1}</h2>`;
+      document.getElementById("clue").innerText = levels[currentLevel].clue;
+      document.getElementById("answer").value = "";
+      document.getElementById("message").innerText = "";
+      document.getElementById("nextBtn").style.display = "none";
+      let imgs = "";
+      levels[currentLevel].images.forEach(img => imgs += `<img src="${img}" alt="pic">`);
+      document.getElementById("images").innerHTML = imgs;
+    }
+
+    document.getElementById("answer").addEventListener("keyup", function(e){
+      if(e.key === "Enter") checkAnswer();
+    });
+
+    function checkAnswer(){
+      const userAns = document.getElementById("answer").value.toUpperCase().trim();
+      if(userAns === levels[currentLevel].answer){
+        playCorrect();
+        document.getElementById("message").innerText = "✅ Correct!";
+        document.getElementById("nextBtn").style.display = "inline-block";
+      } else {
+        playWrong();
+        document.getElementById("message").innerText = "❌ Try Again!";
+      }
+    }
+
+    function nextLevel(){ currentLevel++; loadLevel(); }
+
+    // start with intro screen on load
+    loadLevel();
+  </script>
+</body>
+</html>
